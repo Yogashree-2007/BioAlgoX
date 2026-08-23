@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulation Lab — BioAlgoX</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="strand"><span></span><span></span><span></span><span></span></span>
+      BioAlgoX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advisor.html">Algorithm Advisor</a></li>
+      <li><a href="library.html">Algorithm Library</a></li>
+      <li><a href="simulation.html">Simulation Lab</a></li>
+      <li><a href="tools.html">Bioinformatics Tools</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<section class="tight" style="padding-top:56px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">03 · simulation lab</span>
+      <h2>Simulation Lab</h2>
+      <p>Enter your own data, generate the steps, then use Previous / Play / Next
+      to walk through exactly what the algorithm is doing.</p>
+    </div>
+
+    <div class="tabs" id="simTabs">
+      <button class="tab-btn active" data-tab="panel-bs">Binary Search</button>
+      <button class="tab-btn" data-tab="panel-qs">Quick Sort</button>
+      <button class="tab-btn" data-tab="panel-kmp">KMP Pattern Matching</button>
+      <button class="tab-btn" data-tab="panel-nw">Needleman–Wunsch</button>
+    </div>
+
+    <!-- ============================= BINARY SEARCH ============================= -->
+    <div class="tab-panel active" id="panel-bs">
+      <div class="sim-shell">
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="bs-array">Array (comma-separated numbers — will be sorted)</label>
+            <input type="text" id="bs-array" value="4, 9, 15, 23, 31, 42, 58, 67, 79, 88">
+          </div>
+          <div class="field">
+            <label for="bs-target">Target value</label>
+            <input type="text" id="bs-target" value="58">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="bs-generate">Generate steps</button>
+
+        <div class="array-viz" id="bs-viz" style="margin-top:24px;"></div>
+
+        <div class="sim-controls">
+          <button class="icon-btn" id="bs-prev" title="Previous">⏮</button>
+          <button class="icon-btn primary" id="bs-play" title="Play/Pause">▶</button>
+          <button class="icon-btn" id="bs-next" title="Next">⏭</button>
+          <button class="icon-btn" id="bs-reset" title="Reset">↺</button>
+          <span class="step-counter" id="bs-counter">Step 0 / 0</span>
+          <div class="spacer"></div>
+        </div>
+
+        <div class="sim-explain" id="bs-explain">Set an array and target, then generate steps.</div>
+        <div class="sim-result" id="bs-result"></div>
+        <div class="complexity-bar"><span>Time: <b>O(log n)</b></span><span>Space: <b>O(1)</b></span></div>
+      </div>
+    </div>
+
+    <!-- ============================= QUICK SORT ============================= -->
+    <div class="tab-panel" id="panel-qs">
+      <div class="sim-shell">
+        <div class="field">
+          <label for="qs-array">Array (comma-separated numbers)</label>
+          <input type="text" id="qs-array" value="34, 7, 23, 32, 5, 62, 19, 45">
+        </div>
+        <button class="btn btn-primary" id="qs-generate">Generate steps</button>
+
+        <div class="array-viz" id="qs-viz" style="margin-top:24px;"></div>
+
+        <div class="sim-controls">
+          <button class="icon-btn" id="qs-prev" title="Previous">⏮</button>
+          <button class="icon-btn primary" id="qs-play" title="Play/Pause">▶</button>
+          <button class="icon-btn" id="qs-next" title="Next">⏭</button>
+          <button class="icon-btn" id="qs-reset" title="Reset">↺</button>
+          <span class="step-counter" id="qs-counter">Step 0 / 0</span>
+          <div class="spacer"></div>
+        </div>
+
+        <div class="sim-explain" id="qs-explain">Set an array, then generate steps.</div>
+        <div class="sim-result" id="qs-result"></div>
+        <div class="complexity-bar"><span>Time: <b>O(n log n)</b> avg</span><span>Space: <b>O(log n)</b></span></div>
+      </div>
+    </div>
+
+    <!-- ============================= KMP ============================= -->
+    <div class="tab-panel" id="panel-kmp">
+      <div class="sim-shell">
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="kmp-text">Sequence (text to search within)</label>
+            <input type="text" id="kmp-text" value="AGCTAGCTAGCTAGCTTAGC">
+          </div>
+          <div class="field">
+            <label for="kmp-pattern">Pattern to find</label>
+            <input type="text" id="kmp-pattern" value="AGCTTAGC">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="kmp-generate">Generate steps</button>
+
+        <div class="seq-viz" id="kmp-viz" style="margin-top:24px;"></div>
+
+        <div class="sim-controls">
+          <button class="icon-btn" id="kmp-prev" title="Previous">⏮</button>
+          <button class="icon-btn primary" id="kmp-play" title="Play/Pause">▶</button>
+          <button class="icon-btn" id="kmp-next" title="Next">⏭</button>
+          <button class="icon-btn" id="kmp-reset" title="Reset">↺</button>
+          <span class="step-counter" id="kmp-counter">Step 0 / 0</span>
+          <div class="spacer"></div>
+        </div>
+
+        <div class="sim-explain" id="kmp-explain">Set a sequence and pattern, then generate steps.</div>
+        <div class="sim-result" id="kmp-result"></div>
+        <div class="complexity-bar"><span>Time: <b>O(n + m)</b></span><span>Space: <b>O(m)</b></span></div>
+      </div>
+    </div>
+
+    <!-- ============================= NEEDLEMAN-WUNSCH ============================= -->
+    <div class="tab-panel" id="panel-nw">
+      <div class="sim-shell">
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="nw-a">Sequence A</label>
+            <input type="text" id="nw-a" value="GATTACA">
+          </div>
+          <div class="field">
+            <label for="nw-b">Sequence B</label>
+            <input type="text" id="nw-b" value="GCATGCU">
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="nw-match">Match score</label>
+            <input type="text" id="nw-match" value="1">
+          </div>
+          <div class="field">
+            <label for="nw-mismatch">Mismatch penalty</label>
+            <input type="text" id="nw-mismatch" value="-1">
+          </div>
+          <div class="field">
+            <label for="nw-gap">Gap penalty</label>
+            <input type="text" id="nw-gap" value="-2">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="nw-generate">Generate steps</button>
+
+        <div class="dp-wrap" style="margin-top:24px;">
+          <table class="dp-table" id="nw-table"></table>
+        </div>
+
+        <div class="sim-controls">
+          <button class="icon-btn" id="nw-prev" title="Previous">⏮</button>
+          <button class="icon-btn primary" id="nw-play" title="Play/Pause">▶</button>
+          <button class="icon-btn" id="nw-next" title="Next">⏭</button>
+          <button class="icon-btn" id="nw-reset" title="Reset">↺</button>
+          <span class="step-counter" id="nw-counter">Step 0 / 0</span>
+          <div class="spacer"></div>
+        </div>
+
+        <div class="sim-explain" id="nw-explain">Set two sequences, then generate steps.</div>
+        <div class="sim-result" id="nw-result"></div>
+        <div class="complexity-bar"><span>Time: <b>O(n · m)</b></span><span>Space: <b>O(n · m)</b></span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>BioAlgoX — an educational bioinformatics algorithm advisor. © <span class="js-year"></span></span>
+    <span class="mono">simulation lab</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/simulations.js"></script>
+</body>
+</html>

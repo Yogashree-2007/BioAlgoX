@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bioinformatics Tools — BioAlgoX</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="strand"><span></span><span></span><span></span><span></span></span>
+      BioAlgoX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advisor.html">Algorithm Advisor</a></li>
+      <li><a href="library.html">Algorithm Library</a></li>
+      <li><a href="simulation.html">Simulation Lab</a></li>
+      <li><a href="tools.html">Bioinformatics Tools</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<section class="tight" style="padding-top:56px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">04 · tools</span>
+      <h2>Bioinformatics Tools</h2>
+      <p>Small, instant utilities for everyday sequence checks — no simulation
+      stepping needed, just an answer.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- GC Content -->
+      <div class="card">
+        <span class="tag">composition</span>
+        <h3>GC-Content Calculator</h3>
+        <p>Percentage of G and C bases in a DNA/RNA sequence — a quick indicator
+        of strand stability.</p>
+        <div class="field" style="margin-top:16px;">
+          <label for="gc-input">Sequence</label>
+          <textarea id="gc-input" rows="3">ATGCGCTATCGGATCGATCGGCTA</textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" id="gc-run">Calculate</button>
+        <div class="tool-output" id="gc-output">Result will appear here.</div>
+      </div>
+
+      <!-- Reverse Complement -->
+      <div class="card">
+        <span class="tag">transformation</span>
+        <h3>Reverse Complement</h3>
+        <p>Reverses the sequence and swaps each base for its complement
+        (A↔T, G↔C) — the sequence of the opposite DNA strand.</p>
+        <div class="field" style="margin-top:16px;">
+          <label for="rc-input">Sequence</label>
+          <textarea id="rc-input" rows="3">ATGCGCTATCGGATCGATCGGCTA</textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" id="rc-run">Calculate</button>
+        <div class="tool-output" id="rc-output">Result will appear here.</div>
+      </div>
+
+      <!-- Hamming Distance -->
+      <div class="card">
+        <span class="tag">comparison</span>
+        <h3>Hamming Distance</h3>
+        <p>Counts positions where two equal-length sequences differ — a simple
+        measure of point-mutation distance.</p>
+        <div class="field" style="margin-top:16px;">
+          <label for="hd-a">Sequence A</label>
+          <input type="text" id="hd-a" value="GAGCCTACTAACGGGAT">
+        </div>
+        <div class="field">
+          <label for="hd-b">Sequence B</label>
+          <input type="text" id="hd-b" value="CATCGTAATGACGGCCT">
+        </div>
+        <button class="btn btn-primary btn-sm" id="hd-run">Calculate</button>
+        <div class="tool-output" id="hd-output">Result will appear here.</div>
+      </div>
+
+      <!-- ORF Finder -->
+      <div class="card">
+        <span class="tag">gene finding</span>
+        <h3>ORF Finder</h3>
+        <p>Scans all 3 forward reading frames for open reading frames — from a
+        start codon (ATG) to the next in-frame stop codon (TAA / TAG / TGA).</p>
+        <div class="field" style="margin-top:16px;">
+          <label for="orf-input">Sequence</label>
+          <textarea id="orf-input" rows="3">TAAATGGCATTTTGACTGAATGCGTAGCATTAG</textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" id="orf-run">Find ORFs</button>
+        <div class="tool-output" id="orf-output">Result will appear here.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>BioAlgoX — an educational bioinformatics algorithm advisor. © <span class="js-year"></span></span>
+    <span class="mono">4 utilities</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/tools.js"></script>
+</body>
+</html>

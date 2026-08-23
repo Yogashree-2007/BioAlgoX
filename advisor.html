@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Advisor — BioAlgoX</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="strand"><span></span><span></span><span></span><span></span></span>
+      BioAlgoX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advisor.html">Algorithm Advisor</a></li>
+      <li><a href="library.html">Algorithm Library</a></li>
+      <li><a href="simulation.html">Simulation Lab</a></li>
+      <li><a href="tools.html">Bioinformatics Tools</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<section class="tight" style="padding-top:56px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">01 · advisor</span>
+      <h2>Algorithm Advisor</h2>
+      <p>Tell BioAlgoX what kind of data you have and what you're trying to do with
+      it. A rule-based advisor matches that to the algorithm best suited for the job.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start;">
+      <div class="card">
+        <div class="field">
+          <label for="dataType">Biological data type</label>
+          <select id="dataType">
+            <option value="dna">DNA / RNA sequence</option>
+            <option value="protein">Protein sequence</option>
+            <option value="numerical">Numerical data</option>
+            <option value="expression">Gene expression data</option>
+            <option value="network">Biological network</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="task">Task</label>
+          <select id="task">
+            <option value="searching">Searching</option>
+            <option value="sorting">Sorting</option>
+            <option value="global">Sequence alignment — global</option>
+            <option value="local">Sequence alignment — local</option>
+            <option value="pattern">Pattern finding</option>
+            <option value="analysis">Sequence analysis</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="recommendBtn" style="width:100%; justify-content:center;">Recommend algorithm</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:0.95rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; font-family:var(--font-mono);">Rule-based logic</h3>
+        <p style="font-size:0.87rem;">The advisor matches <b style="color:var(--ink)">data type + task</b> against a
+        fixed lookup table — the same approach a lab handbook would use. A few examples:</p>
+        <div class="pseudocode">
+DNA/RNA      + pattern finding   → KMP Pattern Matching
+Numerical    + sorting           → Quick Sort
+Sequence     + global alignment  → Needleman–Wunsch
+Sequence     + local alignment   → Smith–Waterman
+Numerical    + searching         → Binary Search
+        </div>
+      </div>
+    </div>
+
+    <div id="recoWrap"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>BioAlgoX — an educational bioinformatics algorithm advisor. © <span class="js-year"></span></span>
+    <span class="mono">rule-based advisor v1</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/advisor.js"></script>
+</body>
+</html>

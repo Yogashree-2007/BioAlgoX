@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Library — BioAlgoX</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="strand"><span></span><span></span><span></span><span></span></span>
+      BioAlgoX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advisor.html">Algorithm Advisor</a></li>
+      <li><a href="library.html">Algorithm Library</a></li>
+      <li><a href="simulation.html">Simulation Lab</a></li>
+      <li><a href="tools.html">Bioinformatics Tools</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<section class="tight" style="padding-top:56px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">02 · library</span>
+      <h2>Algorithm Library</h2>
+      <p>What each algorithm does, why it applies to biological data, and its cost.
+      Every entry links straight into a live simulator.</p>
+    </div>
+
+    <!-- Binary Search -->
+    <div class="card" style="margin-bottom:20px;">
+      <span class="tag">searching</span>
+      <h3>Binary Search</h3>
+      <p>Repeatedly halves a <b style="color:var(--ink)">sorted</b> array by comparing
+      the target to the middle element, discarding the half that can't contain it.
+      In bioinformatics: locating a value in sorted numerical or gene-expression
+      data, or a coordinate in a sorted genomic index.</p>
+      <div class="pseudocode">low ← 0, high ← n−1
+<span class="kw">while</span> low ≤ high:
+  mid ← (low + high) / 2
+  <span class="kw">if</span> array[mid] = target: <span class="cm">// found</span>
+  <span class="kw">elif</span> array[mid] &lt; target: low ← mid + 1
+  <span class="kw">else</span>: high ← mid − 1</div>
+      <div class="badge-row"><span class="badge">time O(log n)</span><span class="badge">space O(1)</span></div>
+      <a href="simulation.html?algo=bs" class="btn btn-sm" style="margin-top:18px;">Simulate →</a>
+    </div>
+
+    <!-- Quick Sort -->
+    <div class="card" style="margin-bottom:20px;">
+      <span class="tag">sorting</span>
+      <h3>Quick Sort</h3>
+      <p>Picks a pivot, partitions the array so smaller values sit left and larger
+      values sit right, then recurses on each side. In bioinformatics: ordering
+      gene-expression levels, sequence lengths, or alignment scores.</p>
+      <div class="pseudocode"><span class="kw">function</span> quickSort(array, low, high):
+  <span class="kw">if</span> low &lt; high:
+    p ← partition(array, low, high) <span class="cm">// place pivot</span>
+    quickSort(array, low, p − 1)
+    quickSort(array, p + 1, high)</div>
+      <div class="badge-row"><span class="badge">time O(n log n) avg</span><span class="badge">time O(n²) worst</span><span class="badge">space O(log n)</span></div>
+      <a href="simulation.html?algo=qs" class="btn btn-sm" style="margin-top:18px;">Simulate →</a>
+    </div>
+
+    <!-- KMP -->
+    <div class="card" style="margin-bottom:20px;">
+      <span class="tag">pattern matching</span>
+      <h3>KMP Pattern Matching</h3>
+      <p>Knuth–Morris–Pratt pre-builds a "longest proper prefix that is also a
+      suffix" (LPS) table for the pattern, so on a mismatch it skips ahead instead
+      of restarting from scratch. In bioinformatics: finding a motif or primer
+      sequence inside a longer DNA/RNA or protein sequence.</p>
+      <div class="pseudocode">build LPS(pattern)
+i ← 0, j ← 0
+<span class="kw">while</span> i &lt; n:
+  <span class="kw">if</span> text[i] = pattern[j]: i++, j++
+  <span class="kw">if</span> j = m: <span class="cm">// match found at i − j</span>
+  <span class="kw">elif</span> i &lt; n and text[i] ≠ pattern[j]:
+    <span class="kw">if</span> j ≠ 0: j ← LPS[j − 1]
+    <span class="kw">else</span>: i++</div>
+      <div class="badge-row"><span class="badge">time O(n + m)</span><span class="badge">space O(m)</span></div>
+      <a href="simulation.html?algo=kmp" class="btn btn-sm" style="margin-top:18px;">Simulate →</a>
+    </div>
+
+    <!-- Needleman-Wunsch -->
+    <div class="card" style="margin-bottom:20px;">
+      <span class="tag">global sequence alignment</span>
+      <h3>Needleman–Wunsch</h3>
+      <p>Builds a dynamic-programming scoring matrix over both full sequences,
+      rewarding matches and penalising mismatches/gaps, then traces back the
+      highest-scoring path to produce a full end-to-end alignment. In
+      bioinformatics: comparing two full-length sequences, e.g. homologous genes.</p>
+      <div class="pseudocode">dp[0][j] ← j · gap,  dp[i][0] ← i · gap
+<span class="kw">for</span> i in 1..n:
+  <span class="kw">for</span> j in 1..m:
+    match ← dp[i−1][j−1] + score(a[i], b[j])
+    dp[i][j] ← max(match, dp[i−1][j] + gap, dp[i][j−1] + gap)
+traceback from dp[n][m] to dp[0][0]</div>
+      <div class="badge-row"><span class="badge">time O(n · m)</span><span class="badge">space O(n · m)</span></div>
+      <a href="simulation.html?algo=nw" class="btn btn-sm" style="margin-top:18px;">Simulate →</a>
+    </div>
+
+    <!-- Roadmap algorithms -->
+    <div class="card" style="border-style:dashed;">
+      <span class="tag">on the roadmap</span>
+      <h3>Smith–Waterman &amp; friends</h3>
+      <p>Local alignment (Smith–Waterman), BLAST-style seeding, phylogenetic tree
+      construction, and graph traversal for biological networks are planned for
+      a future phase — see the About page for the full future-scope list. The
+      Algorithm Advisor will still name these as the theoretically correct
+      choice; they just don't have a simulator yet.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>BioAlgoX — an educational bioinformatics algorithm advisor. © <span class="js-year"></span></span>
+    <span class="mono">4 algorithms simulated</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

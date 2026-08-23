@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioAlgoX — Algorithm Advisor & Simulation Platform</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="strand"><span></span><span></span><span></span><span></span></span>
+      BioAlgoX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advisor.html">Algorithm Advisor</a></li>
+      <li><a href="library.html">Algorithm Library</a></li>
+      <li><a href="simulation.html">Simulation Lab</a></li>
+      <li><a href="tools.html">Bioinformatics Tools</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="eyebrow">● interactive algorithm advisor</span>
+    <h1>Pick the right algorithm. Then watch it think.</h1>
+    <p class="lead">
+      BioAlgoX recommends which algorithm fits your bioinformatics problem, explains
+      why, and runs it step by step in front of you — on your own sequence or data.
+    </p>
+    <div class="hero-actions">
+      <a href="advisor.html" class="btn btn-primary">Get a recommendation →</a>
+      <a href="simulation.html" class="btn">Explore the Simulation Lab</a>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track"></div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">how it works</span>
+      <h2>One pipeline, four moves</h2>
+      <p>Every session follows the same path — from a raw biological question to a
+      visual, working answer.</p>
+    </div>
+
+    <div style="counter-reset: step;">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Describe the problem</h4>
+          <p>Choose your data type — DNA/RNA, protein, numerical, gene expression,
+          or a biological network — and the task you need done.</p>
+        </div>
+      </div>
+      <div style="display:flex;"><div class="step-connector"></div><div style="height:20px;"></div></div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div>
+          <h4>Get a recommendation</h4>
+          <p>A rule-based advisor matches your inputs to the algorithm best suited
+          for the job, and tells you why.</p>
+        </div>
+      </div>
+      <div style="display:flex;"><div class="step-connector"></div><div style="height:20px;"></div></div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div>
+          <h4>Understand it</h4>
+          <p>Read a plain-language explanation in the Algorithm Library, with real
+          bioinformatics applications and time/space complexity.</p>
+        </div>
+      </div>
+      <div style="display:flex;"><div class="step-connector"></div><div style="height:20px;"></div></div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div>
+          <h4>Simulate it</h4>
+          <p>Feed in your own sequence or numbers and step through execution one
+          comparison at a time in the Simulation Lab.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">modules</span>
+      <h2>Everything on the platform</h2>
+    </div>
+    <div class="grid grid-3">
+      <a class="card-link" href="advisor.html">
+        <div class="card">
+          <span class="tag">01 · advisor</span>
+          <h3>Algorithm Advisor</h3>
+          <p>Tell it your data type and task — it recommends and justifies an algorithm.</p>
+        </div>
+      </a>
+      <a class="card-link" href="library.html">
+        <div class="card">
+          <span class="tag">02 · library</span>
+          <h3>Algorithm Library</h3>
+          <p>Reference pages on Binary Search, Quick Sort, KMP, and Needleman–Wunsch.</p>
+        </div>
+      </a>
+      <a class="card-link" href="simulation.html">
+        <div class="card">
+          <span class="tag">03 · simulation lab</span>
+          <h3>Simulation Lab</h3>
+          <p>Step-by-step, controllable visualizations running on your own input.</p>
+        </div>
+      </a>
+      <a class="card-link" href="tools.html">
+        <div class="card">
+          <span class="tag">04 · tools</span>
+          <h3>Bioinformatics Tools</h3>
+          <p>GC-content, reverse complement, Hamming distance, and ORF detection.</p>
+        </div>
+      </a>
+      <a class="card-link" href="about.html">
+        <div class="card">
+          <span class="tag">05 · about</span>
+          <h3>About the Project</h3>
+          <p>Objective, methodology, development plan, and where BioAlgoX is headed.</p>
+        </div>
+      </a>
+      <a class="card-link" href="simulation.html?algo=nw">
+        <div class="card">
+          <span class="tag">featured simulator</span>
+          <h3>Needleman–Wunsch</h3>
+          <p>Watch a global sequence alignment fill its scoring matrix, cell by cell.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>BioAlgoX — an educational bioinformatics algorithm advisor. © <span class="js-year"></span></span>
+    <span class="mono">v1.0 · rule-based advisor</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — BioAlgoX</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="strand"><span></span><span></span><span></span><span></span></span>
+      BioAlgoX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="advisor.html">Algorithm Advisor</a></li>
+      <li><a href="library.html">Algorithm Library</a></li>
+      <li><a href="simulation.html">Simulation Lab</a></li>
+      <li><a href="tools.html">Bioinformatics Tools</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<section class="tight" style="padding-top:56px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">05 · about</span>
+      <h2>About BioAlgoX</h2>
+      <p>An educational, interactive platform connecting fundamental algorithms
+      to real bioinformatics applications.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Objective</h3>
+        <p>To help students and researchers understand <b style="color:var(--ink)">which</b>
+        algorithm fits a given bioinformatics problem, <b style="color:var(--ink)">why</b>
+        it fits, and <b style="color:var(--ink)">how</b> it actually processes
+        biological data — by watching it run, not just reading about it.</p>
+      </div>
+      <div class="card">
+        <h3>Novelty</h3>
+        <p>Most bioinformatics resources are either static reference sites or
+        black-box tools. BioAlgoX combines algorithm recommendation, applied
+        explanation, and step-by-step simulation in a single flow, on the
+        user's own data.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-head">
+      <span class="eyebrow">methodology</span>
+      <h2>Technology stack</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="card"><span class="tag">frontend</span><p style="color:var(--ink)">HTML, CSS, JavaScript</p></div>
+      <div class="card"><span class="tag">algorithms</span><p style="color:var(--ink)">Implemented in JavaScript, run entirely in the browser</p></div>
+      <div class="card"><span class="tag">optional backend</span><p style="color:var(--ink)">Python + Flask for future advanced features</p></div>
+      <div class="card"><span class="tag">optional storage</span><p style="color:var(--ink)">Firebase or SQLite for saved progress</p></div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-head">
+      <span class="eyebrow">development plan</span>
+      <h2>Build phases</h2>
+      <p>Phases are ordered — each stage builds on what the previous one shipped.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item"><h4>Phase 1 — Homepage &amp; navigation</h4><p>Core layout and site structure.</p></div>
+      <div class="timeline-item"><h4>Phase 2 — Algorithm Advisor</h4><p>Rule-based recommendation engine.</p></div>
+      <div class="timeline-item"><h4>Phase 3 — Algorithm Library</h4><p>Reference pages for each algorithm.</p></div>
+      <div class="timeline-item"><h4>Phase 4 — Binary Search &amp; Quick Sort simulations</h4><p>First interactive simulators.</p></div>
+      <div class="timeline-item"><h4>Phase 5 — KMP pattern-matching simulator</h4><p>DNA/RNA motif search visualization.</p></div>
+      <div class="timeline-item"><h4>Phase 6 — Needleman–Wunsch simulator</h4><p>Global alignment scoring matrix and traceback.</p></div>
+      <div class="timeline-item"><h4>Phase 7 — Bioinformatics utility tools</h4><p>GC-content, reverse complement, Hamming distance, ORF finder.</p></div>
+      <div class="timeline-item"><h4>Phase 8 — Polish</h4><p>UI refinement, animation, testing, documentation.</p></div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Expected outcome</h3>
+        <p>A working learning and decision-support platform where users explore
+        a bioinformatics problem, receive an algorithm recommendation, watch it
+        execute, and understand both its biological relevance and computational
+        cost.</p>
+      </div>
+      <div class="card">
+        <h3>Future scope</h3>
+        <p>Smith–Waterman local alignment, BLAST-concept visualization,
+        phylogenetic analysis, AI/ML-based recommendation, user accounts,
+        saved simulations, performance comparisons, and support for larger
+        biological datasets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>BioAlgoX — an educational bioinformatics algorithm advisor. © <span class="js-year"></span></span>
+    <span class="mono">project overview</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
